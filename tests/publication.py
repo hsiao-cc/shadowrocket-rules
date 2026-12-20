@@ -3,8 +3,48 @@ import json
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from publish import LIVE, ROOT, SOURCES, PERSONAL, build, guard, normalize, personal, verify
+from publish import get, LIVE, ROOT, SOURCES, PERSONAL, build, guard, normalize, personal, verify
+
+class FetchTests(unittest.TestCase):
+    api = 'https://api.github.com/repos/example/rules/commits/main'
+
+    @patch.dict('os.environ', GITHUB_TOKEN='dummy')
+    @patch('publish.urlopen')
+    def test_token_scope(self, send):
+        send.return_value.__enter__.return_value.read.return_value = b'ok'
+        for url in (self.api, 'https://raw.githubusercontent.com/example/file',
+                    'https://api.github.com.example.org/'):
+            send.return_value.__enter__.return_value.url = url
+            self.assertEqual(get(url), 'ok')
+            request = send.call_args[0][0]
+            expected = 'Bearer dummy' if url == self.api else None
+            self.assertEqual(request.get_header('Authorization'), expected)
+            self.assertNotIn('Authorization', request.headers)
+
+    @patch.dict('os.environ', GITHUB_TOKEN='', GITHUB_ACTIONS='true')
+    @patch('publish.urlopen')
+    def test_missing_token(self, send):
+        with self.assertRaises(ValueError):
+            get(self.api)
+        send.assert_not_called()
+
+    @patch.dict('os.environ', GITHUB_TOKEN='dummy')
+    @patch('publish.time.sleep')
+    @patch('publish.urlopen')
+    def test_retry_limits(self, send, sleep):
+        for code, headers, count in [
+                (403, {}, 1), (429, {'Retry-After': '2'}, 2),
+                (403, {'X-RateLimit-Remaining': '0', 'X-RateLimit-Reset': '9999999999'}, 1)]:
+            send.reset_mock()
+            send.side_effect = HTTPError(self.api, code, 'Forbidden', headers, None)
+            with self.assertRaises(HTTPError):
+                get(self.api)
+            self.assertEqual(send.call_count, count)
+        sleep.assert_called_once_with(2)
+
 
 class Publication(unittest.TestCase):
     def test_source_layout(self):

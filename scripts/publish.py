@@ -1,6 +1,9 @@
 """Build classical text rules from public inputs only. No client policies or credentials."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+import os
+import time
+from urllib.error import HTTPError
 import hashlib
 import json
 from pathlib import Path
@@ -34,9 +37,34 @@ def require(ok, message):
 
 def get(url):
     req = Request(url, headers={'User-Agent': 'personal-rules-check'})
-    with urlopen(req, timeout=30) as response:
-        require(response.url == url, 'Unexpected redirect')
-        data = response.read(2_000_001)
+    if url.startswith('https://api.github.com/'):
+        token = os.getenv('GITHUB_TOKEN')
+        require(token or not os.getenv('GITHUB_ACTIONS'), 'Missing GitHub Actions token')
+        if token:
+            req.add_unredirected_header('Authorization', 'Bearer ' + token)
+    for attempt in range(2):
+        try:
+            with urlopen(req, timeout=30) as response:
+                require(response.url == url, 'Unexpected redirect')
+                data = response.read(2_000_001)
+            break
+        except HTTPError as error:
+            remaining = error.headers.get('X-RateLimit-Remaining')
+            reset = error.headers.get('X-RateLimit-Reset', '')
+            retry = error.headers.get('Retry-After', '')
+            limited = error.code == 429 or (error.code == 403 and (
+                remaining == '0' or retry or 'rate limit' in str(error.reason).lower()))
+            if not limited:
+                raise
+            error.close()
+            print(f'HTTP {error.code} rate limit: remaining={remaining}, reset={reset}, retry-after={retry}')
+            delay = int(retry) if retry.isdigit() else 60
+            if remaining == '0' and reset.isdigit():
+                delay = max(int(retry) if retry.isdigit() else 0,
+                            int(reset) - int(time.time()) + 1)
+            if attempt or delay > 90 or (retry and not retry.isdigit()):
+                raise
+            time.sleep(max(1, delay))
     require(0 < len(data) <= 2_000_000, 'Invalid size')
     return data.decode('utf-8-sig')
 

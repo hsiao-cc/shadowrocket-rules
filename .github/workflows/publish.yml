@@ -57,7 +57,7 @@ jobs:
             node scripts/validate.mjs
             node --test scripts/validate.test.mjs
             python3 tests/publication.py
-            python3 scripts/publish.py
+            GITHUB_TOKEN="${{ github.token }}" python3 scripts/publish.py
             python3 tests/publication.py
             rm -f PUBLISH_PAUSED
           fi
