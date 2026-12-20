@@ -8,8 +8,6 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - '.github/workflows/publish.yml'
-  schedule:
-    - cron: '17 23 * * *'
   workflow_dispatch:
     inputs:
       rollback:
