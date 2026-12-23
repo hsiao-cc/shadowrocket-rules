@@ -66,7 +66,7 @@
     },
     "public/apple": {
       "count": 1673,
-      "sha256": "d7663d8579b2cf4e3dbcdefa49ad727b4c21167bf8a000c6612f57baef5cf807"
+      "sha256": "d4f18e744be42c8ae38cfcc4abed828b2484e0326220c583afb2c06c44cfa00d"
     },
     "public/cursor": {
       "count": 5,
@@ -90,7 +90,7 @@
     },
     "public/github": {
       "count": 66,
-      "sha256": "09c796e4964dcdd6e6fbec2cbd33c50de7467f412e55a5db69027776d66ddc2b"
+      "sha256": "6d492b515f984c65de2e404e2378d25b0fb7b1a13e655dbb540422102c71fe4d"
     },
     "public/github-copilot": {
       "count": 7,
@@ -98,7 +98,7 @@
     },
     "public/google": {
       "count": 1088,
-      "sha256": "a66831473c9ded087851fc0b9c6adacac9ccb71eca308330c19b6b4b86e79d63"
+      "sha256": "cdcd98ff836a186ac3f0f7364cd74456060eafb91822125219abe17513e7b9df"
     },
     "public/google-gemini": {
       "count": 58,
@@ -110,7 +110,7 @@
     },
     "public/meta": {
       "count": 557,
-      "sha256": "9fe01a69c11e3902f242a061b9e5ab644c3b4facbc0b0b64769ef98c9b6d40aa"
+      "sha256": "d823c9f4a64032be0024708d457eb473ba601e494f40f51e0878106712464806"
     },
     "public/meta-ai": {
       "count": 8,
@@ -118,7 +118,7 @@
     },
     "public/microsoft": {
       "count": 758,
-      "sha256": "e48a64c9b64ceb96485c25d135329934f839eb56e71b7045fa81da39d136b8b9"
+      "sha256": "6d74bbc8ec3d2a4b72615f676379128e252fab23f495d0cfff53889654635698"
     },
     "public/netflix": {
       "count": 24,
@@ -172,12 +172,12 @@
   "format": 1,
   "sources": {
     "Loyalsoldier/clash-rules": {
-      "commit": "59089fcd03b966eeb9292cd18c39445f1d10f3fe",
-      "date": "2026-12-22T22:34:45Z"
+      "commit": "30fbf8585645132258e97196428d88d73ec7d87e",
+      "date": "2026-12-23T22:34:57Z"
     },
     "MetaCubeX/meta-rules-dat": {
-      "commit": "72a5474a02fc0877e3471fb9fe37c6c9ddc012cd",
-      "date": "2026-12-22T03:27:53Z"
+      "commit": "661ebff55677c4bb771bd7fa71ebd225c1e7e711",
+      "date": "2026-12-23T02:44:04Z"
     },
     "TG-Twilight/AWAvenue-Ads-Rule": {
       "commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
