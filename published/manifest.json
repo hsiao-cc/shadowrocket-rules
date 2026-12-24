@@ -62,75 +62,75 @@
     },
     "public/anthropic": {
       "count": 21,
-      "sha256": "43280b27ec57d910f35258f95b54e510968b17a9fd3de0d40581eb594f8e5a24"
+      "sha256": "62b481318ae420ace1f746cd4b1d7cea410851087d18d0802fbff2fa6cbbc2aa"
     },
     "public/apple": {
-      "count": 1673,
-      "sha256": "d4f18e744be42c8ae38cfcc4abed828b2484e0326220c583afb2c06c44cfa00d"
+      "count": 1668,
+      "sha256": "e3d48322bbd4dace5bbfd6347bd339448f17669f1b435af930d8dcf557a1c3b2"
     },
     "public/cursor": {
       "count": 5,
       "sha256": "c96090fa0c73a439a93440c22a8af0bad1bf15983651692fa00b90139b847114"
     },
     "public/disney": {
-      "count": 224,
-      "sha256": "72e58dd74d868713b26f484945b61f7547618011997bac0da6a9f3f712ccb4a9"
+      "count": 222,
+      "sha256": "2df34797d2b12cdfb4148045f20dba27a55876cb828ec27637949028d8c496fb"
     },
     "public/ea": {
-      "count": 165,
-      "sha256": "fff42911f9f0d19b5ac25c7463cb1bb67c941373f15d1b4bc94ab26d18a197ac"
+      "count": 163,
+      "sha256": "24de9296284c2510a41a7bc6d5e8444562a8a4f19dc69ca057ca3b8aca2cac9a"
     },
     "public/epicgames": {
       "count": 30,
-      "sha256": "a729388408a1628d7ddf53e025f22c6ecfc41bad36fc94e8d7175b188d9386a3"
+      "sha256": "a202c511085ab882a58886440b4436b369f7a58d15bcfaabf7b4658092a0d793"
     },
     "public/gfw": {
       "count": 4493,
       "sha256": "8dea75a6c98951cc3884143df7436b92556d00715ed79cd77464b8efac339439"
     },
     "public/github": {
-      "count": 66,
-      "sha256": "6d492b515f984c65de2e404e2378d25b0fb7b1a13e655dbb540422102c71fe4d"
+      "count": 64,
+      "sha256": "7ad33ca31e5787ce90203fb3351eb427f54ee2c737c7003fd6b3739e6ba83c90"
     },
     "public/github-copilot": {
       "count": 7,
-      "sha256": "5af27f4833c5b51b55eb73401a6595f849cddf44a712cc428bffec2de6ac1007"
+      "sha256": "806d55544269b76a5cab810e164747e45020e1dfc8ea45ae52148db343dbb627"
     },
     "public/google": {
-      "count": 1088,
-      "sha256": "cdcd98ff836a186ac3f0f7364cd74456060eafb91822125219abe17513e7b9df"
+      "count": 968,
+      "sha256": "7dce459dd0aeac91770d2097792dd80a2a2f7a748b57c1f98d3387581712128e"
     },
     "public/google-gemini": {
       "count": 58,
-      "sha256": "44450cb347cc64cae382ddd86a1013af90eb0f0c34456456d9eec21b0d6bd9c0"
+      "sha256": "80481292078fc901d863d421afe1e0e28d51fb59353fc264b86fb279cad17092"
     },
     "public/hbo": {
       "count": 65,
-      "sha256": "41216947f4d820c755285ed0fce2aea4cfabaa076b0214b586eb4eb3c8aa76e5"
+      "sha256": "0a0b2e649cf22135d8545e9fb28b8628760d0d5b739e04f958225698cbc9e323"
     },
     "public/meta": {
-      "count": 557,
-      "sha256": "d823c9f4a64032be0024708d457eb473ba601e494f40f51e0878106712464806"
+      "count": 556,
+      "sha256": "46fb761534392a00b58554532458114cf795b73db66c2f647c64b29aa11309b4"
     },
     "public/meta-ai": {
       "count": 8,
-      "sha256": "c09e152b3b4f45eb9112907f8210bc60d18f3b51f0977d8f05a3fdb32de80858"
+      "sha256": "3b3be0d9afcb7b7cb072113ce8778473ccee89cceea8789b8b0c237f648c71c2"
     },
     "public/microsoft": {
-      "count": 758,
-      "sha256": "6d74bbc8ec3d2a4b72615f676379128e252fab23f495d0cfff53889654635698"
+      "count": 713,
+      "sha256": "125cf01c141c188e8d7c8aaf2e5a28f2477dd489ba04658684ac3059243ebfb5"
     },
     "public/netflix": {
       "count": 24,
-      "sha256": "d0b06409f66c2f537792aa2886a4f31c667af27519cf132d12942d6fba812185"
+      "sha256": "3de90a5741f543406544a82c3aa4b3f2b0f59f3dcdd20b997d15f6b408d6d8fd"
     },
     "public/nintendo": {
       "count": 124,
-      "sha256": "66f455920f7644dc6cfce6cc20f745fa0206f9d81d11b6f84ad23417520ed68d"
+      "sha256": "3bf09a4c30283fb2dfd3a05eaee3c5dd84559ed6f2b627839a5d619376edae0d"
     },
     "public/openai": {
       "count": 29,
-      "sha256": "a6b72065b9fcec58538096878cf70cf5bb0ae08235164687f72b1c94ec7a02fd"
+      "sha256": "2d3c1764ff3d385473ebeb5b016655569d2f138dd549358756e84574459b58a8"
     },
     "public/playstation": {
       "count": 5,
@@ -138,46 +138,46 @@
     },
     "public/primevideo": {
       "count": 24,
-      "sha256": "215d4c547896e09c28a773812f1e8413350991e4261b570190a5079011bb9b74"
+      "sha256": "293abbf3541dcf8fdb8fa478be829eb4810d5d3e222d11bc9495ce54d290e287"
     },
     "public/rockstar": {
       "count": 7,
-      "sha256": "a4106477cf1957610cff8668548b047bf7bf11e50c72a5d9d074c02a40d373d5"
+      "sha256": "1c007fdfdb5c20eef15d838988fbd00fa22b72590a25dcdc6ff78501d435cb74"
     },
     "public/spotify": {
       "count": 28,
-      "sha256": "a80193442684393ab987f3cb2a268fa141a56f385f9183c56aa5045ff7e97d57"
+      "sha256": "585b01b320b785774f911f88ce79151d2917e931ce2a1f1eb593787666f49c89"
     },
     "public/steam": {
       "count": 61,
-      "sha256": "959e3e3fd3f779d90a2a787845898fc4a66b9be5842d6f7c528a9b415e6e9766"
+      "sha256": "0972fc979ed578a46bee732218c63451cc3ab28a3c17cdaf96b4393e93f775b2"
     },
     "public/twitter": {
       "count": 24,
-      "sha256": "74f3f9f4a004ce32af096e45fdc9dcb54c781f3719d0763e2bb9778078e0256c"
+      "sha256": "3a8a69c29e77f91252470b03857d9c6e8e8fd038b8985e07330e8705a15866ef"
     },
     "public/xai": {
       "count": 5,
-      "sha256": "7b5e51460f504ac598b1a33d1cd8071338b7d40a131dfca1bce55008c36b587c"
+      "sha256": "4be6ba5ea201ebc31bcda71c4a55655e11f77a58a7eeb54c9b147163adfbac02"
     },
     "public/xbox": {
       "count": 42,
-      "sha256": "23be591c5672bd6a16be2a6ef13def78085bc6c2da78ec791e9e05e68bfca245"
+      "sha256": "7ce9d561f50375b7393d2f6d698845ae0ee1ee0cdc80416c155c9045ed6b479b"
     },
     "public/youtube": {
       "count": 179,
-      "sha256": "f3c7c1cdc8c7cc8b44887b4e5b64940f1fe736963393cc44be320b7d35621f60"
+      "sha256": "8f127ef27e3dbda21c96ad08da8265d2bbaff33b253d4c85f96a3e3a45b2c5b2"
     }
   },
   "format": 1,
   "sources": {
     "Loyalsoldier/clash-rules": {
-      "commit": "30fbf8585645132258e97196428d88d73ec7d87e",
-      "date": "2026-12-23T22:34:57Z"
+      "commit": "7c78f00d290014137c981593f9b02fd6fa64d42c",
+      "date": "2026-12-24T22:37:18Z"
     },
     "MetaCubeX/meta-rules-dat": {
-      "commit": "661ebff55677c4bb771bd7fa71ebd225c1e7e711",
-      "date": "2026-12-23T02:44:04Z"
+      "commit": "8b7549438a0fcd7d7c925b1d7fc0351402774eb6",
+      "date": "2026-12-24T10:59:54Z"
     },
     "TG-Twilight/AWAvenue-Ads-Rule": {
       "commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
