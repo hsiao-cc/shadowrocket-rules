@@ -1,0 +1,846 @@
+{
+  "proxy-groups": [
+    {
+      "name": "手动节点",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "REJECT"
+      ]
+    },
+    {
+      "name": "🇭🇰 香港",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "filter": "(?i)(香港|港区|Hong[ -]?Kong|\\bHK[0-9]*\\b|🇭🇰)"
+    },
+    {
+      "name": "🇹🇼 台湾",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "filter": "(?i)(台湾|台灣|臺灣|Taiwan|\\bTW[0-9]*\\b|🇹🇼)"
+    },
+    {
+      "name": "🇯🇵 日本",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "filter": "(?i)(日本|东京|大阪|Japan|\\bJP[0-9]*\\b|🇯🇵)"
+    },
+    {
+      "name": "🇸🇬 新加坡",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "filter": "(?i)(新加坡|狮城|Singapore|\\bSG[0-9]*\\b|🇸🇬)"
+    },
+    {
+      "name": "🇺🇸 美国",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "filter": "(?i)(美国|美國|美区|洛杉矶|United States|\\bUSA?[0-9]*\\b|🇺🇸)"
+    },
+    {
+      "name": "🏠 家宽",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "filter": "(?i)(家宽|家寬|住宅|residential)"
+    },
+    {
+      "name": "🛑 广告拦截",
+      "type": "select",
+      "proxies": [
+        "REJECT",
+        "PASS"
+      ]
+    },
+    {
+      "name": "🤖 AI",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽"
+      ]
+    },
+    {
+      "name": "🌐 社交媒体",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "🍎 Apple",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "DIRECT",
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽"
+      ]
+    },
+    {
+      "name": "🔍 Google",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "📺 YouTube",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "🔍 Google",
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "🧠 Google AI",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "🔍 Google",
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "🪟 Microsoft",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "DIRECT",
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽"
+      ]
+    },
+    {
+      "name": "💻 GitHub",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "🎮 游戏服务",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "DIRECT",
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽"
+      ]
+    },
+    {
+      "name": "🎬 国际影视",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "🎵 Spotify",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "🌍 其他代理",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "🐟 漏网之鱼",
+      "type": "select",
+      "use": [
+        "local-nodes"
+      ],
+      "empty-fallback": "REJECT",
+      "proxies": [
+        "手动节点",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇸🇬 新加坡",
+        "🇺🇸 美国",
+        "🏠 家宽",
+        "DIRECT"
+      ]
+    }
+  ],
+  "rule-providers": {
+    "hsiao-public-ads": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/ads.list",
+      "path": "./ruleset/hsiao-public-ads.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-personal-AppleIntelligence": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/AppleIntelligence.list",
+      "path": "./ruleset/hsiao-personal-AppleIntelligence.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-personal-Claude": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/Claude.list",
+      "path": "./ruleset/hsiao-personal-Claude.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-personal-Cursor": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/Cursor.list",
+      "path": "./ruleset/hsiao-personal-Cursor.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-personal-Grok": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/Grok.list",
+      "path": "./ruleset/hsiao-personal-Grok.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-personal-Muse": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/Muse.list",
+      "path": "./ruleset/hsiao-personal-Muse.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-personal-OpenAI": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/OpenAI.list",
+      "path": "./ruleset/hsiao-personal-OpenAI.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-github-copilot": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/github-copilot.list",
+      "path": "./ruleset/hsiao-public-github-copilot.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-openai": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/openai.list",
+      "path": "./ruleset/hsiao-public-openai.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-anthropic": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/anthropic.list",
+      "path": "./ruleset/hsiao-public-anthropic.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-cursor": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/cursor.list",
+      "path": "./ruleset/hsiao-public-cursor.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-xai": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/xai.list",
+      "path": "./ruleset/hsiao-public-xai.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-meta-ai": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/meta-ai.list",
+      "path": "./ruleset/hsiao-public-meta-ai.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-google-gemini": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/google-gemini.list",
+      "path": "./ruleset/hsiao-public-google-gemini.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-youtube": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/youtube.list",
+      "path": "./ruleset/hsiao-public-youtube.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-github": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/github.list",
+      "path": "./ruleset/hsiao-public-github.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-personal-PlayStation": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/PlayStation.list",
+      "path": "./ruleset/hsiao-personal-PlayStation.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-playstation": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/playstation.list",
+      "path": "./ruleset/hsiao-public-playstation.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-nintendo": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/nintendo.list",
+      "path": "./ruleset/hsiao-public-nintendo.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-xbox": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/xbox.list",
+      "path": "./ruleset/hsiao-public-xbox.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-steam": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/steam.list",
+      "path": "./ruleset/hsiao-public-steam.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-epicgames": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/epicgames.list",
+      "path": "./ruleset/hsiao-public-epicgames.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-ea": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/ea.list",
+      "path": "./ruleset/hsiao-public-ea.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-rockstar": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/rockstar.list",
+      "path": "./ruleset/hsiao-public-rockstar.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-spotify": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/spotify.list",
+      "path": "./ruleset/hsiao-public-spotify.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-netflix": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/netflix.list",
+      "path": "./ruleset/hsiao-public-netflix.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-disney": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/disney.list",
+      "path": "./ruleset/hsiao-public-disney.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-hbo": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/hbo.list",
+      "path": "./ruleset/hsiao-public-hbo.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-primevideo": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/primevideo.list",
+      "path": "./ruleset/hsiao-public-primevideo.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-personal-X": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/X.list",
+      "path": "./ruleset/hsiao-personal-X.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-personal-Meta": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/Meta.list",
+      "path": "./ruleset/hsiao-personal-Meta.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-twitter": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/twitter.list",
+      "path": "./ruleset/hsiao-public-twitter.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-meta": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/meta.list",
+      "path": "./ruleset/hsiao-public-meta.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-apple": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/apple.list",
+      "path": "./ruleset/hsiao-public-apple.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-google": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/google.list",
+      "path": "./ruleset/hsiao-public-google.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-microsoft": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/microsoft.list",
+      "path": "./ruleset/hsiao-public-microsoft.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-asn-Claude": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/asn/Claude.list",
+      "path": "./ruleset/hsiao-asn-Claude.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-asn-PlayStation": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/asn/PlayStation.list",
+      "path": "./ruleset/hsiao-asn-PlayStation.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-asn-Meta": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/asn/Meta.list",
+      "path": "./ruleset/hsiao-asn-Meta.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    },
+    "hsiao-public-gfw": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/gfw.list",
+      "path": "./ruleset/hsiao-public-gfw.list",
+      "interval": 86400,
+      "proxy": "💻 GitHub"
+    }
+  },
+  "rules": [
+    "DOMAIN-SUFFIX,local,DIRECT",
+    "DOMAIN-SUFFIX,lan,DIRECT",
+    "DOMAIN,localhost,DIRECT",
+    "DOMAIN-SUFFIX,home.arpa,DIRECT",
+    "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+    "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+    "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+    "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+    "IP-CIDR,169.254.0.0/16,DIRECT,no-resolve",
+    "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve",
+    "IP-CIDR6,::1/128,DIRECT,no-resolve",
+    "IP-CIDR6,fc00::/7,DIRECT,no-resolve",
+    "IP-CIDR6,fe80::/10,DIRECT,no-resolve",
+    "RULE-SET,hsiao-public-ads,🛑 广告拦截",
+    "DOMAIN,copilot.microsoft.com,🤖 AI",
+    "DOMAIN-SUFFIX,copilot.com,🤖 AI",
+    "DOMAIN,copilot.cloud.microsoft,🤖 AI",
+    "RULE-SET,hsiao-personal-AppleIntelligence,🤖 AI",
+    "RULE-SET,hsiao-personal-Claude,🤖 AI",
+    "RULE-SET,hsiao-personal-Cursor,🤖 AI",
+    "RULE-SET,hsiao-personal-Grok,🤖 AI",
+    "RULE-SET,hsiao-personal-Muse,🤖 AI",
+    "RULE-SET,hsiao-personal-OpenAI,🤖 AI",
+    "RULE-SET,hsiao-public-github-copilot,🤖 AI",
+    "RULE-SET,hsiao-public-openai,🤖 AI",
+    "RULE-SET,hsiao-public-anthropic,🤖 AI",
+    "RULE-SET,hsiao-public-cursor,🤖 AI",
+    "RULE-SET,hsiao-public-xai,🤖 AI",
+    "RULE-SET,hsiao-public-meta-ai,🤖 AI",
+    "DOMAIN-SUFFIX,openai.com,🤖 AI",
+    "DOMAIN-SUFFIX,chatgpt.com,🤖 AI",
+    "DOMAIN-SUFFIX,oaistatic.com,🤖 AI",
+    "DOMAIN-SUFFIX,oaiusercontent.com,🤖 AI",
+    "DOMAIN-SUFFIX,oaistatsig.com,🤖 AI",
+    "DOMAIN,cdn.openaimerge.com,🤖 AI",
+    "DOMAIN-SUFFIX,anthropic.com,🤖 AI",
+    "DOMAIN-SUFFIX,claude.ai,🤖 AI",
+    "DOMAIN-SUFFIX,claude.com,🤖 AI",
+    "DOMAIN-SUFFIX,claudeusercontent.com,🤖 AI",
+    "DOMAIN-SUFFIX,cursor.com,🤖 AI",
+    "DOMAIN-SUFFIX,cursor.sh,🤖 AI",
+    "DOMAIN-SUFFIX,cursorapi.com,🤖 AI",
+    "DOMAIN-SUFFIX,grok.com,🤖 AI",
+    "DOMAIN-SUFFIX,grokusercontent.com,🤖 AI",
+    "DOMAIN-SUFFIX,x.ai,🤖 AI",
+    "DOMAIN,grok.x.com,🤖 AI",
+    "DOMAIN-SUFFIX,spacexsi.com,🤖 AI",
+    "DOMAIN-SUFFIX,spacex.ai,🤖 AI",
+    "DOMAIN-SUFFIX,meta.ai,🤖 AI",
+    "DOMAIN-SUFFIX,muse.ai,🤖 AI",
+    "DOMAIN-SUFFIX,museai.com,🤖 AI",
+    "DOMAIN,ai.meta.com,🤖 AI",
+    "DOMAIN,aidemos.meta.com,🤖 AI",
+    "DOMAIN-SUFFIX,githubcopilot.com,🤖 AI",
+    "DOMAIN,copilot-proxy.githubusercontent.com,🤖 AI",
+    "DOMAIN,guzzoni.apple.com,🤖 AI",
+    "DOMAIN,api-siri-prod.apple.com,🤖 AI",
+    "DOMAIN,guzzoni.smoot.apple.com,🤖 AI",
+    "DOMAIN,apple-relay.cloudflare.com,🤖 AI",
+    "DOMAIN,apple-relay.fastly-edge.com,🤖 AI",
+    "DOMAIN,cp4.cloudflare.com,🤖 AI",
+    "DOMAIN,gateway-oblivious.apple.com,🤖 AI",
+    "DOMAIN,apple-relay.apple.com,🤖 AI",
+    "RULE-SET,hsiao-public-google-gemini,🧠 Google AI",
+    "DOMAIN,gemini.google.com,🧠 Google AI",
+    "DOMAIN,aistudio.google.com,🧠 Google AI",
+    "DOMAIN,notebooklm.google.com,🧠 Google AI",
+    "DOMAIN,generativelanguage.googleapis.com,🧠 Google AI",
+    "RULE-SET,hsiao-public-youtube,📺 YouTube",
+    "DOMAIN-SUFFIX,youtube.com,📺 YouTube",
+    "DOMAIN-SUFFIX,youtu.be,📺 YouTube",
+    "DOMAIN-SUFFIX,youtube-nocookie.com,📺 YouTube",
+    "DOMAIN-SUFFIX,googlevideo.com,📺 YouTube",
+    "DOMAIN-SUFFIX,ytimg.com,📺 YouTube",
+    "DOMAIN,youtubei.googleapis.com,📺 YouTube",
+    "DOMAIN,youtube.googleapis.com,📺 YouTube",
+    "DOMAIN,yt3.ggpht.com,📺 YouTube",
+    "DOMAIN,yt3.googleusercontent.com,📺 YouTube",
+    "RULE-SET,hsiao-public-github,💻 GitHub",
+    "DOMAIN-SUFFIX,github.com,💻 GitHub",
+    "DOMAIN-SUFFIX,githubusercontent.com,💻 GitHub",
+    "DOMAIN-SUFFIX,githubassets.com,💻 GitHub",
+    "RULE-SET,hsiao-personal-PlayStation,🎮 游戏服务",
+    "RULE-SET,hsiao-public-playstation,🎮 游戏服务",
+    "RULE-SET,hsiao-public-nintendo,🎮 游戏服务",
+    "RULE-SET,hsiao-public-xbox,🎮 游戏服务",
+    "RULE-SET,hsiao-public-steam,🎮 游戏服务",
+    "RULE-SET,hsiao-public-epicgames,🎮 游戏服务",
+    "RULE-SET,hsiao-public-ea,🎮 游戏服务",
+    "RULE-SET,hsiao-public-rockstar,🎮 游戏服务",
+    "RULE-SET,hsiao-public-spotify,🎵 Spotify",
+    "RULE-SET,hsiao-public-netflix,🎬 国际影视",
+    "RULE-SET,hsiao-public-disney,🎬 国际影视",
+    "RULE-SET,hsiao-public-hbo,🎬 国际影视",
+    "RULE-SET,hsiao-public-primevideo,🎬 国际影视",
+    "RULE-SET,hsiao-personal-X,🌐 社交媒体",
+    "RULE-SET,hsiao-personal-Meta,🌐 社交媒体",
+    "RULE-SET,hsiao-public-twitter,🌐 社交媒体",
+    "RULE-SET,hsiao-public-meta,🌐 社交媒体",
+    "DOMAIN-SUFFIX,instagram.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,cdninstagram.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,facebook.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,facebook.net,🌐 社交媒体",
+    "DOMAIN-SUFFIX,fbcdn.net,🌐 社交媒体",
+    "DOMAIN-SUFFIX,x.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,twitter.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,t.co,🌐 社交媒体",
+    "DOMAIN-SUFFIX,twimg.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,twimg.co,🌐 社交媒体",
+    "DOMAIN-SUFFIX,twimg.org,🌐 社交媒体",
+    "DOMAIN-SUFFIX,whatsapp.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,whatsapp.net,🌐 社交媒体",
+    "DOMAIN-SUFFIX,whatsappbusiness.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,wa.me,🌐 社交媒体",
+    "DOMAIN-SUFFIX,threads.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,threads.net,🌐 社交媒体",
+    "DOMAIN-SUFFIX,messenger.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,m.me,🌐 社交媒体",
+    "DOMAIN,meta.com,🌐 社交媒体",
+    "DOMAIN,www.meta.com,🌐 社交媒体",
+    "DOMAIN,accounts.meta.com,🌐 社交媒体",
+    "DOMAIN-SUFFIX,ig.me,🌐 社交媒体",
+    "DOMAIN-SUFFIX,instagr.am,🌐 社交媒体",
+    "DOMAIN-SUFFIX,fb.me,🌐 社交媒体",
+    "DOMAIN-SUFFIX,fb.watch,🌐 社交媒体",
+    "DOMAIN-SUFFIX,fbsbx.com,🌐 社交媒体",
+    "RULE-SET,hsiao-public-apple,🍎 Apple",
+    "RULE-SET,hsiao-public-google,🔍 Google",
+    "DOMAIN,google.com,🔍 Google",
+    "DOMAIN,www.google.com,🔍 Google",
+    "DOMAIN,accounts.google.com,🔍 Google",
+    "DOMAIN,accounts.gstatic.com,🔍 Google",
+    "DOMAIN,www.gstatic.com,🔍 Google",
+    "DOMAIN,ssl.gstatic.com,🔍 Google",
+    "DOMAIN,mail.google.com,🔍 Google",
+    "DOMAIN-SUFFIX,gmail.com,🔍 Google",
+    "DOMAIN-SUFFIX,googlemail.com,🔍 Google",
+    "DOMAIN,drive.google.com,🔍 Google",
+    "DOMAIN,docs.google.com,🔍 Google",
+    "DOMAIN,drive.usercontent.google.com,🔍 Google",
+    "DOMAIN,drive.googleapis.com,🔍 Google",
+    "DOMAIN,maps.google.com,🔍 Google",
+    "DOMAIN,maps.google.com.hk,🔍 Google",
+    "DOMAIN,maps.google.cn,🔍 Google",
+    "DOMAIN,maps.app.goo.gl,🔍 Google",
+    "DOMAIN,maps.googleapis.com,🔍 Google",
+    "DOMAIN,maps.gstatic.com,🔍 Google",
+    "DOMAIN,maps.gstatic.cn,🔍 Google",
+    "DOMAIN,maps.googleusercontent.com,🔍 Google",
+    "DOMAIN,places.googleapis.com,🔍 Google",
+    "DOMAIN,routes.googleapis.com,🔍 Google",
+    "DOMAIN,photos.google.com,🔍 Google",
+    "DOMAIN,translate.google.com,🔍 Google",
+    "DOMAIN,translate.googleapis.com,🔍 Google",
+    "DOMAIN,calendar.google.com,🔍 Google",
+    "DOMAIN,meet.google.com,🔍 Google",
+    "DOMAIN,chat.google.com,🔍 Google",
+    "DOMAIN,play.google.com,🔍 Google",
+    "DOMAIN,android.clients.google.com,🔍 Google",
+    "DOMAIN,contacts.google.com,🔍 Google",
+    "DOMAIN,oauth2.googleapis.com,🔍 Google",
+    "DOMAIN,lh3.googleusercontent.com,🔍 Google",
+    "RULE-SET,hsiao-public-microsoft,🪟 Microsoft",
+    "RULE-SET,hsiao-asn-Claude,🤖 AI",
+    "RULE-SET,hsiao-asn-PlayStation,🎮 游戏服务",
+    "RULE-SET,hsiao-asn-Meta,🌐 社交媒体",
+    "RULE-SET,hsiao-public-gfw,🌍 其他代理",
+    "DOMAIN-SUFFIX,spacex.com,🌍 其他代理",
+    "GEOIP,CN,DIRECT",
+    "MATCH,🐟 漏网之鱼"
+  ]
+}
