@@ -57,8 +57,8 @@
       "sha256": "d7c551c53997e1bf523d41fe9769f7145aaff0b58a30ee322821800235e3137d"
     },
     "public/ads": {
-      "count": 653,
-      "sha256": "c7117b3727d24fdc6c152901cf6c51878ff7bcedffbb6385d77ffb9dd653e1fa"
+      "count": 667,
+      "sha256": "1d028382f7577f53183ea3e3d797ed3b4046681d5109f3b88c0eaf8d3e5ceecb"
     },
     "public/anthropic": {
       "count": 21,
@@ -176,12 +176,12 @@
       "date": "2026-12-25T22:34:53Z"
     },
     "MetaCubeX/meta-rules-dat": {
-      "commit": "d03eb1d1a9bf8daa5017c98c02595cf00b24d31c",
-      "date": "2026-12-25T02:44:14Z"
+      "commit": "e3cc6f2a78092bb9cd4edbdd86555443951fd714",
+      "date": "2026-12-26T02:31:35Z"
     },
     "TG-Twilight/AWAvenue-Ads-Rule": {
-      "commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
-      "date": "2026-12-02T03:21:56Z"
+      "commit": "affa8a51bdbddd5e5a33083bc50e4425461ff851",
+      "date": "2026-12-26T16:31:52Z"
     }
   }
 }
