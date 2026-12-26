@@ -85,8 +85,8 @@
       "sha256": "a202c511085ab882a58886440b4436b369f7a58d15bcfaabf7b4658092a0d793"
     },
     "public/gfw": {
-      "count": 4493,
-      "sha256": "8dea75a6c98951cc3884143df7436b92556d00715ed79cd77464b8efac339439"
+      "count": 4494,
+      "sha256": "f6ee797046c79097a25e822f52130aae8c8d685117f5532b6fcbb63e4767198e"
     },
     "public/github": {
       "count": 64,
@@ -97,12 +97,12 @@
       "sha256": "806d55544269b76a5cab810e164747e45020e1dfc8ea45ae52148db343dbb627"
     },
     "public/google": {
-      "count": 968,
-      "sha256": "7dce459dd0aeac91770d2097792dd80a2a2f7a748b57c1f98d3387581712128e"
+      "count": 969,
+      "sha256": "2793a3d7f533463714fde5c8276cfd52cbec0291bc06e5eb6b4bc2309e0a4dd2"
     },
     "public/google-gemini": {
-      "count": 58,
-      "sha256": "80481292078fc901d863d421afe1e0e28d51fb59353fc264b86fb279cad17092"
+      "count": 61,
+      "sha256": "6ebdc380fa6059427a7845bf1547f726bcb120539533683a7180cb0fb47ad88e"
     },
     "public/hbo": {
       "count": 65,
@@ -172,12 +172,12 @@
   "format": 1,
   "sources": {
     "Loyalsoldier/clash-rules": {
-      "commit": "7c78f00d290014137c981593f9b02fd6fa64d42c",
-      "date": "2026-12-24T22:37:18Z"
+      "commit": "398bd0bccbc462cdc65f674e4b761575365882df",
+      "date": "2026-12-25T22:34:53Z"
     },
     "MetaCubeX/meta-rules-dat": {
-      "commit": "8b7549438a0fcd7d7c925b1d7fc0351402774eb6",
-      "date": "2026-12-24T10:59:54Z"
+      "commit": "d03eb1d1a9bf8daa5017c98c02595cf00b24d31c",
+      "date": "2026-12-25T02:44:14Z"
     },
     "TG-Twilight/AWAvenue-Ads-Rule": {
       "commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
