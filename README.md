@@ -74,11 +74,17 @@ python3 tests/publication.py
 
 ## 客户端规则发布
 
-[发布任务](https://github.com/hsiao-cc/shadowrocket-rules/actions/workflows/publish.yml) 在北京时间每天 07:17 排程，也会在个人清单、公共来源配置或构建代码提交到 main 后运行。GitHub 可能延迟启动。上方只读检查和本任务分开。个人清单仍由维护者编辑，定时运行只读取已经提交的清单。
+外部调度器每天北京时间 07:17 发起[发布任务](https://github.com/hsiao-cc/shadowrocket-rules/actions/workflows/publish.yml)，在 GitHub 上显示为 `workflow_dispatch`。个人清单、公共来源配置或构建代码提交到 main 后也会触发发布。上方只读检查和本任务分开。个人清单仍由维护者编辑，定时运行只读取已经提交的清单。
 
 客户端只订阅 [published](published/) 下的稳定文件。例如 [OpenAI.list](https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/OpenAI.list) 和 [gfw.list](https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/gfw.list)。格式为 classical text，所有客户端共用。域名优先，asn 目录放在域名规则后、GFW 前。按 [manifest.json](published/manifest.json) 里的 count 跳过空表。一个提交发布整批文件，各客户端刷新时间可能不同。
 
 每个公共仓库固定到一个提交后再下载。来源超期、网络失败、格式异常、关键样例未通过、单表增删合计超过 15%（至少允许 3 条）或全批超过 500 条都会阻止本次发布。无内容变化不提交。失败时已发布文件保持原样。大幅变化需核对后手工更新基线。发布历史可在 [提交记录](https://github.com/hsiao-cc/shadowrocket-rules/commits/main/published) 查看。
+
+三端先匹配 Google，再匹配 GFW。只有当 Google 清单也包含完全相同的后缀规则时，才从 GFW 去掉重复的 `.gle`、`.goog` 和 `.google`。若 Google 缺少其中一条，GFW 里的新增规则仍须通过原有检查。其他顶级域名没有例外。
+
+Gemini 清单中的 8 个已核对的接口保留原来的子域名覆盖范围，名单见 [GEMINI_SUFFIXES](scripts/publish.py)。例如，上游只列出 `aida.googleapis.com` 时，仍保留对 `test.aida.googleapis.com` 这类地址的匹配。上游删除某个地址时，脚本不会把它加回来。其他地址沿用上游的匹配范围。
+
+校验日志会按清单列出本批的变更量、过宽规则和关键域名异常。精确匹配改成后缀匹配，或反向调整，都算一删一增。核对时要检查域名本身和下一级地址是否仍走预期的策略组。
 
 如需回退，在发布任务的 Run workflow 中填写历史稳定提交的完整 SHA 到 rollback。只恢复 published 并暂停后续发布。修正源文件后，留空 rollback，勾选 resume 重新检查。客户端下一次成功拉取时才会看到恢复的版本。
 

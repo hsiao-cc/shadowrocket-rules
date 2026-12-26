@@ -20,6 +20,16 @@ ASN = {'Meta': {'32934'}, 'PlayStation': {'33353','25562'}, 'Claude': {'399358'}
 LABEL = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?')
 PROTECTED = {'co.uk','com.cn','com.tw','com.hk','co.jp','github.io','cloudfront.net',
              'amazonaws.com','cloudflare.com','googleapis.com','pages.dev','azurewebsites.net'}
+# These reviewed suffixes belong in Google, which all three clients check before GFW.
+GOOGLE_GFW_DUPLICATES = {'DOMAIN-SUFFIX,gle', 'DOMAIN-SUFFIX,goog', 'DOMAIN-SUFFIX,google'}
+# Keep the existing subdomain coverage for these eight Gemini APIs only.
+# A removed upstream host is never reintroduced here.
+GEMINI_SUFFIXES = {
+    'aicode.googleapis.com', 'aida.googleapis.com', 'aisandbox-pa.googleapis.com',
+    'geller-pa.googleapis.com', 'generativelanguage.googleapis.com',
+    'labstailwind.pa.googleapis.com', 'proactivebackend-pa.googleapis.com',
+    'robinfrontend-pa.googleapis.com',
+}
 REQUIRED = {'public/gfw':['www.wikipedia.org','www.reddit.com'],
             'public/github':['raw.githubusercontent.com','api.github.com'],
             'public/nintendo':['nintendo.com'], 'public/google':['maps.google.com'],
@@ -81,7 +91,8 @@ def normalize(name, raw):
         host = line.removeprefix('+.').lower()
         require(len(host) <= 253 and all(LABEL.fullmatch(x) for x in host.split('.'))
                 and not host.split('.')[-1].isdigit(), name + ' invalid domain')
-        result.append(('DOMAIN-SUFFIX,' if line.startswith('+.') else 'DOMAIN,')+host)
+        suffix = line.startswith('+.') or (name == 'google-gemini' and host in GEMINI_SUFFIXES)
+        result.append(('DOMAIN-SUFFIX,' if suffix else 'DOMAIN,')+host)
     require(result, name + ' empty')
     return list(dict.fromkeys(result))
 
@@ -89,22 +100,42 @@ def matches(lines, host):
     return any(('DOMAIN,'+host == line or line.startswith('DOMAIN-SUFFIX,') and
                 (host == line[14:] or host.endswith('.'+line[14:]))) for line in lines)
 
+def deduplicate_gfw(rules):
+    # Never exempt new top-level rules from the guard. Only remove identical copies.
+    duplicate = GOOGLE_GFW_DUPLICATES.intersection(
+        rules.get('public/google', ()), rules.get('public/gfw', ()))
+    if not duplicate:
+        return rules
+    print('public/gfw already covered by public/google:', ', '.join(sorted(duplicate)))
+    return {**rules, 'public/gfw': [r for r in rules['public/gfw'] if r not in duplicate]}
+
 def guard(key, before, after):
-    require(after or key in {'personal/Direct','personal/Proxy'}, key+' unexpectedly empty')
-    delta = set(before) ^ set(after)
-    require(len(delta) <= max(3, int(len(before)*0.15)), key+' excessive change')
-    for line in set(after)-set(before):
+    issues = []
+    if not after and key not in {'personal/Direct','personal/Proxy'}:
+        issues.append(key+' unexpectedly empty')
+    old, new = set(before), set(after)
+    added, removed = new-old, old-new
+    changed = len(added) + len(removed)
+    limit = max(3, int(len(before)*0.15))
+    if changed > limit:
+        issues.append(f'{key} excessive change: +{len(added)} -{len(removed)} ({changed} > {limit})')
+    for line in sorted(added):
         host = line.split(',')[1]
-        require('.' in host and host not in PROTECTED, key+' broad rule '+line)
+        if '.' not in host or host in PROTECTED:
+            issues.append(key+' broad rule '+line)
         if key.startswith('personal/') and key.split('/')[1] in OPTIONAL:
-            require(host not in {'apple.com','google.com','github.com','openai.com','chatgpt.com'},
-                    'Review critical override')
+            if host in {'apple.com','google.com','github.com','openai.com','chatgpt.com'}:
+                issues.append(key+' Review critical override '+line)
     for host in REQUIRED.get(key, []):
-        require(matches(after,host), key+' missing '+host)
+        if not matches(after,host):
+            issues.append(key+' missing '+host)
     if key == 'public/ads':
         for host in NEVER_BLOCK:
-            require(not matches(after,host), 'Ad list blocks '+host)
-    return len(delta)
+            if matches(after,host):
+                issues.append('Ad list blocks '+host)
+    if issues:
+        raise ValueError('\n'.join(issues))
+    return changed
 
 def personal(root):
     out = {}
@@ -158,35 +189,45 @@ def build(rules, origins, previous, dest):
     baseline = verify(previous) if previous else None
     if baseline:
         require(set(rules)==set(baseline['files']), 'File set changed')
+    rules = deduplicate_gfw(rules)
     manifest = {'format':1,'sources':origins,'files':{}}
+    issues = []
     total = 0
     for key, rows in sorted(rules.items()):
         old = (previous/(key+'.list')).read_text().splitlines() if baseline else rows
-        changed = guard(key,old,rows)
+        try:
+            changed = guard(key,old,rows)
+        except ValueError as exc:
+            issues.append(str(exc))
+            total += len(set(rows) ^ set(old))
+            continue
         if changed:
             print(key, 'added',len(set(rows)-set(old)), 'removed',len(set(old)-set(rows)))
         total += changed
         body = ''.join(r+'\n' for r in rows).encode()
         manifest['files'][key] = {'count':len(rows),'sha256':digest(body)}
-    require(total<=500, 'Review combined changes')
+    if total > 500:
+        issues.append(f'Review combined changes ({total} > 500)')
+    if issues:
+        raise ValueError('Release checks failed:\n'+'\n'.join(issues))
     if baseline and manifest['files']==baseline['files']:
         print('No changes')
-        return
+        return False
     require(dest != previous, 'Use a staging directory')
     if dest.exists():
         shutil.rmtree(dest)
     for key, rows in rules.items():
         path = dest/(key+'.list')
         path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_text(''.join(r+'\n' for r in rows))
-    (dest/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+        path.write_bytes(''.join(r+'\n' for r in rows).encode())
+    (dest/'manifest.json').write_bytes((json.dumps(manifest,indent=2,sort_keys=True)+'\n').encode())
     verify(dest)
     print(len(rules), 'lists,', sum(map(len,rules.values())), 'rules')
+    return True
 
 if __name__=='__main__':
     public, origins = snapshot()
     stage = ROOT/'.candidate'
-    build({**public, **personal(ROOT)}, origins, LIVE, stage)
-    if stage.exists():
+    if build({**public, **personal(ROOT)}, origins, LIVE, stage):
         shutil.rmtree(LIVE)
         stage.rename(LIVE)

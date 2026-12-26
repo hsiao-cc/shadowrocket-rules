@@ -6,7 +6,8 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from publish import get, LIVE, ROOT, SOURCES, PERSONAL, build, guard, normalize, personal, verify
+from publish import (get, LIVE, ROOT, SOURCES, PERSONAL, build, deduplicate_gfw,
+                     guard, matches, normalize, personal, verify)
 
 class FetchTests(unittest.TestCase):
     api = 'https://api.github.com/repos/example/rules/commits/main'
@@ -84,17 +85,103 @@ class Publication(unittest.TestCase):
             with self.assertRaises(ValueError):
                 guard(key,old,new)
 
+    def test_only_reviewed_gfw_copies_are_removed(self):
+        copies = ['DOMAIN-SUFFIX,'+s for s in ('gle','goog','google')]
+        keep = ['DOMAIN-SUFFIX,example.org','DOMAIN-SUFFIX,google.com',
+                'DOMAIN,goog','DOMAIN-SUFFIX,com','DOMAIN-SUFFIX,youtube']
+        rules = {'public/google':copies+keep, 'public/gfw':copies+keep, 'public/ads':copies}
+        cleaned = deduplicate_gfw(rules)
+        self.assertEqual(cleaned, {**rules, 'public/gfw':keep})
+        self.assertEqual(rules['public/gfw'], copies+keep)
+        self.assertEqual(deduplicate_gfw(cleaned), cleaned)
+        # A missing suffix or an exact hostname cannot cover a whole Google suffix.
+        for google in ([], ['DOMAIN,goog'], ['DOMAIN-SUFFIX,one.goog']):
+            test = {'public/gfw':['DOMAIN-SUFFIX,goog'], 'public/google':google}
+            self.assertEqual(deduplicate_gfw(test), test)
+            with self.assertRaisesRegex(ValueError, 'broad rule DOMAIN-SUFFIX,goog'):
+                guard('public/gfw', [], deduplicate_gfw(test)['public/gfw'])
+
+    def test_gemini_keeps_subdomains_only_for_reviewed_hosts(self):
+        hosts = ['aicode.googleapis.com','aida.googleapis.com','aisandbox-pa.googleapis.com',
+                 'geller-pa.googleapis.com','generativelanguage.googleapis.com',
+                 'labstailwind.pa.googleapis.com','proactivebackend-pa.googleapis.com',
+                 'robinfrontend-pa.googleapis.com']
+        extra = ['+.ai.dev','alkalimakersuiteapplets.pa.clients.google.com',
+                 'alkalimakersuiteapplets.pa.clients6.google.com']
+        # Eight exact upstream rules used to be suffixes. Only ai.google.dev
+        # changes scope in the output, and the three new hosts are retained.
+        stable = ['+.stable%d.example'%i for i in range(49)]
+        old = normalize('google-gemini','\n'.join(['+.'+h for h in hosts]+stable+['ai.google.dev']))
+        raw = '\n'.join(hosts+stable+['+.ai.google.dev']+extra)
+        rows = normalize('google-gemini',raw)
+        self.assertEqual((len(old),len(rows),guard('public/google-gemini',old,rows)), (58,61,5))
+        for host in hosts+['ai.dev','ai.google.dev']:
+            self.assertTrue(matches(rows,host))
+            self.assertTrue(matches(rows,'test.'+host))
+            self.assertFalse(matches(rows,host+'.invalid'))
+        for host in extra[1:]:
+            self.assertTrue(matches(rows,host))
+            self.assertFalse(matches(rows,'test.'+host))
+        self.assertEqual(normalize('google-gemini','other.googleapis.com'),['DOMAIN,other.googleapis.com'])
+        self.assertEqual(normalize('google',hosts[0]),['DOMAIN,'+hosts[0]])
+        self.assertEqual(normalize('google-gemini',hosts[0]+'\n+.'+hosts[0]),['DOMAIN-SUFFIX,'+hosts[0]])
+
+    def test_report_all_guard_failures_before_staging(self):
+        manifest = verify(LIVE)
+        rows = {k:(LIVE/(k+'.list')).read_text().splitlines() for k in manifest['files']}
+        rows['public/gfw'].extend(['DOMAIN-SUFFIX,zzz','DOMAIN-SUFFIX,com','DOMAIN-SUFFIX,co.uk'])
+        rows['public/google-gemini'].extend('DOMAIN,extra%d.invalid'%i for i in range(20))
+        rows['public/ads'].append('DOMAIN-SUFFIX,apple.com')
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp)/'next'
+            with self.assertRaises(ValueError) as error:
+                build(rows, manifest['sources'], LIVE, dest)
+            message = str(error.exception)
+            self.assertIn('Ad list blocks apple.com', message)
+            self.assertIn('Ad list blocks push.apple.com', message)
+            self.assertEqual([s for s in message.splitlines() if s.startswith('public/gfw')],
+                             ['public/gfw broad rule DOMAIN-SUFFIX,'+h for h in ('co.uk','com','zzz')])
+            self.assertIn('public/google-gemini excessive change: +20 -0', message)
+            self.assertFalse(dest.exists())
+            self.assertEqual(verify(LIVE), manifest)
+
+    def test_guard_limits_still_apply(self):
+        old = ['DOMAIN,%d.invalid'%i for i in range(58)]
+        self.assertEqual(guard('public/google-gemini',old,old[8:]), 8)
+        with self.assertRaisesRegex(ValueError, r'9 > 8'):
+            guard('public/google-gemini',old,old[9:])
+        with self.assertRaisesRegex(ValueError, 'broad rule DOMAIN-SUFFIX,google'):
+            guard('public/google', [], ['DOMAIN-SUFFIX,google'])
+
+    def test_combined_limit_and_unchanged_stage(self):
+        with TemporaryDirectory() as tmp:
+            baseline = Path(tmp)/'previous'
+            dest = Path(tmp)/'candidate'
+            rows = {'public/example':['DOMAIN,h%d.invalid'%i for i in range(4000)]}
+            build(rows, {}, None, baseline)
+            dest.mkdir()
+            marker = dest/'leftover'
+            marker.write_bytes(b'not a release')
+            self.assertFalse(build(rows, {}, baseline, dest))
+            self.assertEqual(marker.read_bytes(), b'not a release')
+            # Each list stays under 15%, but the combined limit must still block it.
+            rows['public/example'] = rows['public/example'][501:]
+            with self.assertRaisesRegex(ValueError, '501 > 500'):
+                build(rows, {}, baseline, dest)
+            self.assertEqual(marker.read_bytes(), b'not a release')
+            self.assertEqual(verify(baseline)['files']['public/example']['count'],4000)
+
     def test_release(self):
         manifest = verify(LIVE)
         self.assertEqual(set(personal(ROOT)), {k for k in manifest['files'] if not k.startswith('public/')})
         rows = {k:(LIVE/(k+'.list')).read_text().splitlines() for k in manifest['files']}
         with TemporaryDirectory() as tmp:
             dest=Path(tmp)/'next'
-            build(rows,manifest['sources'],LIVE,dest)
+            self.assertFalse(build(rows,manifest['sources'],LIVE,dest))
             self.assertFalse(dest.exists())
             key='personal/Proxy'
             rows[key].append('DOMAIN,routing-fixture.invalid')
-            build(rows,manifest['sources'],LIVE,dest)
+            self.assertTrue(build(rows,manifest['sources'],LIVE,dest))
             self.assertEqual(verify(dest)['files'][key]['count'],len(rows[key]))
             rows[key].pop()
             restored=Path(tmp)/'restored'
