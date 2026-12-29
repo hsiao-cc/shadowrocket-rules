@@ -74,7 +74,9 @@ python3 tests/publication.py
 
 ## 客户端规则发布
 
-外部调度器每天北京时间 07:17 发起[发布任务](https://github.com/hsiao-cc/shadowrocket-rules/actions/workflows/publish.yml)，在 GitHub 上显示为 `workflow_dispatch`。个人清单、公共来源配置或构建代码提交到 main 后也会触发发布。上方只读检查和本任务分开。个人清单仍由维护者编辑，定时运行只读取已经提交的清单。
+外部调度器每天北京时间 01:30 发起[发布任务](https://github.com/hsiao-cc/shadowrocket-rules/actions/workflows/publish.yml)。GitHub 将这类调用和手动运行都标为 `workflow_dispatch`。工作流本身没有配置 `schedule`。发布失败后，调度器重试一次。若两次都失败，当天的自动流程停止，保留上次发布。成功后再进行下游验证，验证没有独立定时。
+
+个人清单、公共来源配置或构建代码提交到 main 后也会触发发布，GitHub 标为 `push`。这类运行与每日调度分开核对。上方的只读检查独立运行。个人清单仍由维护者编辑，定时运行只读取已经提交的清单。
 
 客户端只订阅 [published](published/) 下的稳定文件。例如 [OpenAI.list](https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/personal/OpenAI.list) 和 [gfw.list](https://raw.githubusercontent.com/hsiao-cc/shadowrocket-rules/main/published/public/gfw.list)。格式为 classical text，所有客户端共用。域名优先，asn 目录放在域名规则后、GFW 前。按 [manifest.json](published/manifest.json) 里的 count 跳过空表。一个提交发布整批文件，各客户端刷新时间可能不同。
 
