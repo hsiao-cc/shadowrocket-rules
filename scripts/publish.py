@@ -84,7 +84,8 @@ def normalize(name, raw):
         # Accept only the simple quoted YAML payload actually used by these sources.
         lines = [line for line in lines if line.strip() and not line.startswith('#')]
         require(lines and lines.pop(0) == 'payload:', name + ' payload')
-        require(all(re.fullmatch("  - '[^']+'", x) for x in lines), name + ' unexpected YAML')
+        pattern = r"""  - (?:'[^'"]+'|"[^'"]+")""" if name == 'gfw' else "  - '[^']+'"
+        require(all(re.fullmatch(pattern, x) for x in lines), name + ' unexpected YAML')
         lines = [line[5:-1] for line in lines]
     result = []
     for line in lines:

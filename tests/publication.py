@@ -73,6 +73,31 @@ class Publication(unittest.TestCase):
         self.assertEqual(normalize('gfw',"payload:\n  - '+.one.test'\n  - 'two.test'"),
                          ['DOMAIN-SUFFIX,one.test','DOMAIN,two.test'])
 
+    def test_gfw_quoted_yaml_equivalence(self):
+        expected = ['DOMAIN-SUFFIX,one.test', 'DOMAIN,two.test']
+        for raw in (
+                "payload:\n  - '+.one.test'\n  - 'two.test'",
+                'payload:\n  - "+.one.test"\n  - "two.test"',
+                "payload:\n  - '+.one.test'\n  - \"two.test\"",
+        ):
+            self.assertEqual(normalize('gfw', raw), expected)
+        for raw in (
+                'payload:\n  - \'+.one.test"',
+                'payload:\n  - "+.one.test\'',
+                'payload:\n  - "+.one.test" # comment',
+                'payload:\n  - +.one.test',
+                'payload:\n  - ""',
+                'payload:\n  - "https://one.test"',
+                'payload:\n  - "one..test"',
+                'payload:\n  - "one.test"\nother: 2',
+        ):
+            with self.assertRaises(ValueError):
+                normalize('gfw', raw)
+        with self.assertRaises(ValueError):
+            normalize('ads', 'payload:\n  - "one.test"')
+        with self.assertRaisesRegex(ValueError, 'broad rule DOMAIN-SUFFIX,com'):
+            guard('public/gfw', [], normalize('gfw', 'payload:\n  - "+.com"'))
+
     def test_churn_and_critical_rules(self):
         for key, old, new in [
             ('public/ads',['DOMAIN,ads.test'],['DOMAIN-SUFFIX,apple.com']),
