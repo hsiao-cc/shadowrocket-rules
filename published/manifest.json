@@ -57,8 +57,8 @@
       "sha256": "d7c551c53997e1bf523d41fe9769f7145aaff0b58a30ee322821800235e3137d"
     },
     "public/ads": {
-      "count": 681,
-      "sha256": "036366b964a3c112429f260bdb18eb3955b4c5d5509296749cd2e59b12fa740a"
+      "count": 683,
+      "sha256": "a8687da28ce0b197a43e41f4480d7c97ab62271d343df8feb49b19a51ef87bf4"
     },
     "public/anthropic": {
       "count": 21,
@@ -97,16 +97,16 @@
       "sha256": "806d55544269b76a5cab810e164747e45020e1dfc8ea45ae52148db343dbb627"
     },
     "public/google": {
-      "count": 983,
-      "sha256": "7d8659289d01abd40595e0ede9a4aa3c55c89a71141bf5f16daea8c996d4704a"
+      "count": 984,
+      "sha256": "d2bd64072b798a8b8f7f538e3378fe313dc4e3dc5f2cbb4a2e05e5a78b0ebba4"
     },
     "public/google-gemini": {
-      "count": 63,
-      "sha256": "9dd6be321c7131e3cdfb54a7bcfacb18164d436912c8f1e43dfab3ba5fd30392"
+      "count": 64,
+      "sha256": "38b5915c682d394ee972c5cb4a931af36acfdb31db617714e2c28470a20924e5"
     },
     "public/hbo": {
-      "count": 65,
-      "sha256": "0a0b2e649cf22135d8545e9fb28b8628760d0d5b739e04f958225698cbc9e323"
+      "count": 66,
+      "sha256": "6bc415efb54803958b10b6b60794a66a3e60193ca2ad6d8c3090e22d56d792a5"
     },
     "public/meta": {
       "count": 556,
@@ -117,8 +117,8 @@
       "sha256": "3b3be0d9afcb7b7cb072113ce8778473ccee89cceea8789b8b0c237f648c71c2"
     },
     "public/microsoft": {
-      "count": 713,
-      "sha256": "125cf01c141c188e8d7c8aaf2e5a28f2477dd489ba04658684ac3059243ebfb5"
+      "count": 714,
+      "sha256": "881fcf9c7e517ecf7e7a87584682eb95538b81d64c23a18c33ecbb2bb224b0bc"
     },
     "public/netflix": {
       "count": 24,
@@ -153,8 +153,8 @@
       "sha256": "0972fc979ed578a46bee732218c63451cc3ab28a3c17cdaf96b4393e93f775b2"
     },
     "public/twitter": {
-      "count": 25,
-      "sha256": "247572a752c8204dde4181eb65e836253ec080daacbc0671ae4db3b7f9f0066d"
+      "count": 26,
+      "sha256": "46b782e3b0eef6494209d908b9a184d23044aeced8afcf52a7b0cb5a42190156"
     },
     "public/xai": {
       "count": 5,
@@ -172,16 +172,16 @@
   "format": 1,
   "sources": {
     "Loyalsoldier/clash-rules": {
-      "commit": "f3098d896a5922cc5327570039c0f2bcc465f636",
-      "date": "2026-12-29T22:35:50Z"
+      "commit": "c3a755d47a8760e5a1b767479f5c741a9fbe60c2",
+      "date": "2026-12-30T03:27:00Z"
     },
     "MetaCubeX/meta-rules-dat": {
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "date": "2026-12-29T04:21:00Z"
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "date": "2026-12-30T02:56:00Z"
     },
     "TG-Twilight/AWAvenue-Ads-Rule": {
-      "commit": "0e8b7f9f48530eebd0f7e5883a76475deb468310",
-      "date": "2026-12-29T15:02:55Z"
+      "commit": "0fa882e1479d6482d3311d8913de878e018585f0",
+      "date": "2026-12-30T14:03:41Z"
     }
   }
 }
