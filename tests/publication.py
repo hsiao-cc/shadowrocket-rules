@@ -73,6 +73,57 @@ class Publication(unittest.TestCase):
         self.assertEqual(normalize('gfw',"payload:\n  - '+.one.test'\n  - 'two.test'"),
                          ['DOMAIN-SUFFIX,one.test','DOMAIN,two.test'])
 
+    def test_gfw_quoted_yaml_equivalence(self):
+        expected = ['DOMAIN-SUFFIX,one.test', 'DOMAIN,two.test']
+        for raw in (
+                "payload:\n  - '+.one.test'\n  - 'two.test'",
+                'payload:\n  - "+.one.test"\n  - "two.test"',
+                "payload:\n  - '+.one.test'\n  - \"two.test\"",
+        ):
+            self.assertEqual(normalize('gfw', raw), expected)
+        for raw in (
+                'payload:\n  - \'+.one.test"',
+                'payload:\n  - "+.one.test\'',
+                'payload:\n  - "+.one.test" # comment',
+                'payload:\n  - +.one.test',
+                'payload:\n  - ""',
+                'payload:\n  - "https://one.test"',
+                'payload:\n  - "one..test"',
+                'payload:\n  - "one.test"\nother: 2',
+        ):
+            with self.assertRaises(ValueError):
+                normalize('gfw', raw)
+        with self.assertRaises(ValueError):
+            normalize('ads', 'payload:\n  - "one.test"')
+        with self.assertRaisesRegex(ValueError, 'broad rule DOMAIN-SUFFIX,com'):
+            guard('public/gfw', [], normalize('gfw', 'payload:\n  - "+.com"'))
+
+    def test_github_actions_exact_accounts(self):
+        expected = {f'DOMAIN,productionresultssa{i}.blob.core.windows.net'
+                    for i in range(200) if i < 20 or 30 <= i <= 49 or i >= 100}
+        raw = '+.github.com\n+.githubusercontent.com'
+        rows = normalize('github', raw)
+        self.assertEqual(len(rows), 142)
+        self.assertEqual(set(rows[2:]), expected)
+        self.assertEqual(normalize('github', raw+'\nproductionresultssa1.blob.core.windows.net'), rows)
+        self.assertEqual(guard('public/github', rows, rows), 0)
+        self.assertEqual(normalize('microsoft', '+.windows.net'), ['DOMAIN-SUFFIX,windows.net'])
+        with self.assertRaisesRegex(ValueError, 'github empty'):
+            normalize('github', '')
+        for other in ('productionresultssa20', 'productionresultssa50', 'productionresultssa200',
+                      'sub.productionresultssa30', 'other'):
+            self.assertFalse(matches(rows, other+'.blob.core.windows.net'))
+        for candidate in (rows[:-1], rows+['DOMAIN,productionresultssa200.blob.core.windows.net'],
+                          rows+['DOMAIN-SUFFIX,productionresultssa30.blob.core.windows.net'],
+                          rows+['DOMAIN-SUFFIX,blob.core.windows.net'], rows+['DOMAIN-SUFFIX,windows.net']):
+            with self.assertRaisesRegex(ValueError, 'storage accounts|shared Azure suffix'):
+                guard('public/github', rows, candidate)
+        with self.assertRaisesRegex(ValueError, '4 > 3'):
+            guard('public/github', rows, rows+[f'DOMAIN,h{i}.test' for i in range(4)])
+        released = (LIVE/'public/github.list').read_text().splitlines()
+        self.assertEqual(guard('public/github', released, released), 0)
+        self.assertTrue(expected.issubset(released))
+
     def test_churn_and_critical_rules(self):
         for key, old, new in [
             ('public/ads',['DOMAIN,ads.test'],['DOMAIN-SUFFIX,apple.com']),
