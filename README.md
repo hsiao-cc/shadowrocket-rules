@@ -84,6 +84,10 @@ python3 tests/publication.py
 
 三端先匹配 Google，再匹配 GFW。只有当 Google 清单也包含完全相同的后缀规则时，才从 GFW 去掉重复的 `.gle`、`.goog` 和 `.google`。若 Google 缺少其中一条，GFW 里的新增规则仍须通过原有检查。其他顶级域名没有例外。
 
+GFW 来源允许每个域名使用配对的单引号或双引号。广告清单仍只允许单引号。
+
+[上游规则](https://github.com/v2fly/domain-list-community/pull/4537)用正则表达式匹配 GitHub Actions 存储地址，导出的文本清单会丢失这条规则。发布脚本在 `public/github.list` 中精确列出 `productionresultssa数字.blob.core.windows.net` 的 0–19、30–49 和 100–199 共 140 个主机。其他 Azure 主机沿用原有分流。固定的 140 条不计入上游变更比例的分母。扩容时请对照 [GitHub 公告](https://github.blog/changelog/2026-10-22-meta-api-endpoints-updated-for-actions-blob-storage/) 和 [Meta API](https://api.github.com/meta) 的 `domains.actions`，同步审核发布与客户端校验清单。
+
 Gemini 清单中的 8 个已核对的接口保留原来的子域名覆盖范围，名单见 [GEMINI_SUFFIXES](scripts/publish.py)。例如，上游只列出 `aida.googleapis.com` 时，仍保留对 `test.aida.googleapis.com` 这类地址的匹配。上游删除某个地址时，脚本不会把它加回来。其他地址沿用上游的匹配范围。
 
 校验日志会按清单列出本批的变更量、过宽规则和关键域名异常。精确匹配改成后缀匹配，或反向调整，都算一删一增。核对时要检查域名本身和下一级地址是否仍走预期的策略组。

@@ -22,6 +22,13 @@ PROTECTED = {'co.uk','com.cn','com.tw','com.hk','co.jp','github.io','cloudfront.
              'amazonaws.com','cloudflare.com','googleapis.com','pages.dev','azurewebsites.net'}
 # These reviewed suffixes belong in Google, which all three clients check before GFW.
 GOOGLE_GFW_DUPLICATES = {'DOMAIN-SUFFIX,gle', 'DOMAIN-SUFFIX,goog', 'DOMAIN-SUFFIX,google'}
+# The upstream .list omits the numbered regexp in v2fly/domain-list-community#4537.
+# Pin only reviewed GitHub Actions accounts, never a shared Azure suffix.
+# https://github.blog/changelog/2026-10-22-meta-api-endpoints-updated-for-actions-blob-storage/
+ACTIONS_BLOBS = frozenset(
+    f'DOMAIN,productionresultssa{i}.blob.core.windows.net'
+    for numbers in (range(20), range(30, 50), range(100, 200)) for i in numbers
+)
 # Keep the existing subdomain coverage for these eight Gemini APIs only.
 # A removed upstream host is never reintroduced here.
 GEMINI_SUFFIXES = {
@@ -95,6 +102,9 @@ def normalize(name, raw):
         suffix = line.startswith('+.') or (name == 'google-gemini' and host in GEMINI_SUFFIXES)
         result.append(('DOMAIN-SUFFIX,' if suffix else 'DOMAIN,')+host)
     require(result, name + ' empty')
+    if name == 'github':
+        # Keep a stable order even if the upstream list restores individual hosts.
+        result = [row for row in result if row not in ACTIONS_BLOBS] + sorted(ACTIONS_BLOBS)
     return list(dict.fromkeys(result))
 
 def matches(lines, host):
@@ -117,7 +127,18 @@ def guard(key, before, after):
     old, new = set(before), set(after)
     added, removed = new-old, old-new
     changed = len(added) + len(removed)
-    limit = max(3, int(len(before)*0.15))
+    baseline = len(before)
+    if key == 'public/github':
+        # The fixed accounts must not inflate the upstream change allowance.
+        baseline -= len(old & ACTIONS_BLOBS)
+        accounts = {row for row in new if re.fullmatch(
+            r'DOMAIN(?:-SUFFIX)?,productionresultssa[0-9]+\.blob\.core\.windows\.net', row)}
+        if accounts != ACTIONS_BLOBS:
+            issues.append(key+' review Actions storage accounts')
+        for domain in ('windows.net', 'core.windows.net', 'blob.core.windows.net'):
+            if 'DOMAIN-SUFFIX,'+domain in new:
+                issues.append(key+' shared Azure suffix '+domain)
+    limit = max(3, int(baseline*0.15))
     if changed > limit:
         issues.append(f'{key} excessive change: +{len(added)} -{len(removed)} ({changed} > {limit})')
     for line in sorted(added):
