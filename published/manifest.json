@@ -97,8 +97,8 @@
       "sha256": "806d55544269b76a5cab810e164747e45020e1dfc8ea45ae52148db343dbb627"
     },
     "public/google": {
-      "count": 984,
-      "sha256": "d2bd64072b798a8b8f7f538e3378fe313dc4e3dc5f2cbb4a2e05e5a78b0ebba4"
+      "count": 986,
+      "sha256": "d29f9a8602b8a2784eb730d3d568592749c7894b676ede5250ad87d5b4b62ff7"
     },
     "public/google-gemini": {
       "count": 64,
@@ -172,12 +172,12 @@
   "format": 1,
   "sources": {
     "Loyalsoldier/clash-rules": {
-      "commit": "c3a755d47a8760e5a1b767479f5c741a9fbe60c2",
-      "date": "2026-12-30T03:27:00Z"
+      "commit": "200682ce499759f25d15cc8b09983596fef74a9b",
+      "date": "2026-12-30T22:35:43Z"
     },
     "MetaCubeX/meta-rules-dat": {
-      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
-      "date": "2026-12-30T02:56:00Z"
+      "commit": "59a27ca9d64050847ac56c25456c8594c549e882",
+      "date": "2026-12-31T02:56:00Z"
     },
     "TG-Twilight/AWAvenue-Ads-Rule": {
       "commit": "0fa882e1479d6482d3311d8913de878e018585f0",
